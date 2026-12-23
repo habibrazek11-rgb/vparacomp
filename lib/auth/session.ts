@@ -1,5 +1,6 @@
 import "server-only";
 import { eq } from "drizzle-orm";
+import { io } from "next/cache";
 import { cookies } from "next/headers";
 import { forbidden, redirect } from "next/navigation";
 import { getDb, isDatabaseConfigured } from "../db/client";
@@ -19,6 +20,9 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
   // prerendered), even when the server is not configured yet.
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
   if (!isDatabaseConfigured() || !process.env.AUTH_SECRET) return null;
+  // Checking the token's expiry reads the clock: keep it out of prerendering
+  // (cookies can be available there, e.g. when validating instant navigations).
+  await io();
   const claims = await verifySessionToken(token);
   if (!claims) return null;
   const [u] = await getDb()
