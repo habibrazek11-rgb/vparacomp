@@ -1,0 +1,52 @@
+export const fr = {
+  nav: {
+    home: "Accueil",
+    products: "Produits",
+    promotions: "Promotions",
+    brands: "Marques",
+    categories: "Catégories",
+    merchants: "Parapharmacies",
+    favorites: "Favoris",
+    alerts: "Alertes prix",
+    account: "Compte",
+    login: "Se connecter",
+    register: "Créer un compte",
+    logout: "Se déconnecter",
+    admin: "Tableau de bord",
+  },
+  search: {
+    placeholder: "Rechercher un produit, une marque ou un code-barres",
+    noResult: "Aucun produit trouvé",
+    barcode: "Code-barres",
+  },
+  product: {
+    from: "à partir de",
+    offers: "offres",
+    offer: "offre",
+    bestPrice: "Meilleur prix",
+    inStock: "En stock",
+    outOfStock: "Rupture",
+    unknownStock: "Disponibilité inconnue",
+    preorder: "Sur commande",
+    checked: "Vérifié",
+    stale: "Prix ancien",
+    viewOffer: "Voir l'offre",
+    savings: "Économie",
+    priceHistory: "Historique des prix",
+    shippingUnverified: "Livraison non vérifiée",
+    shipping: "Livraison",
+    total: "Total livré",
+  },
+  sort: {
+    relevance: "Pertinence",
+    priceAsc: "Prix croissant",
+    priceDesc: "Prix décroissant",
+    discount: "Meilleure remise",
+    offers: "Nombre d'offres",
+    recent: "Mis à jour récemment",
+    name: "Nom (A-Z)",
+  },
+} as const;
+
+type Widen<T> = { [K in keyof T]: T[K] extends string ? string : Widen<T[K]> };
+export type Dictionary = Widen<typeof fr>;
