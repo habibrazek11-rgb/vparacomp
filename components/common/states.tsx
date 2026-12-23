@@ -3,6 +3,7 @@ import { DatabaseZap, SearchX } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
+import { explainDbError } from "@/lib/db/diagnose";
 
 export function EmptyState({
   icon: Icon = SearchX,
@@ -39,7 +40,7 @@ export function DatabaseUnavailable({ error }: { error?: string }) {
       title="Données indisponibles"
       description={
         error
-          ? "La base de données ne répond pas pour le moment. Réessayez dans quelques instants."
+          ? (explainDbError(error) ?? "La base de données ne répond pas pour le moment. Réessayez dans quelques instants.")
           : "La base de données n’est pas configurée (DATABASE_URL). Consultez le README pour l’installation."
       }
     />
